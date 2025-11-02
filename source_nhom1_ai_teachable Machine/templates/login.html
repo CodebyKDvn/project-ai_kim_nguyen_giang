@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng nhập Admin</title>
+<style>
+    /* Reset cơ bản */
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Bong bóng bay để tạo cảm giác vui tươi */
+    body::before, body::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 170, 29, 0.25);
+        animation: float 8s ease-in-out infinite;
+    }
+
+    body::before {
+        width: 150px; height: 150px;
+        top: 10%; left: 15%;
+    }
+    body::after {
+        width: 220px; height: 220px;
+        bottom: 10%; right: 10%;
+        background: rgba(76, 201, 240, 0.25);
+        animation-delay: 3s;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .login-card {
+        background: #fff;
+        width: 360px;
+        padding: 30px 28px;
+        border-radius: 20px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        text-align: center;
+        position: relative;
+        z-index: 1;
+        transition: transform 0.3s ease;
+    }
+
+    .login-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .login-card img {
+        width: 100px;
+        margin-bottom: 15px;
+    }
+
+    .login-card h2 {
+        margin-bottom: 18px;
+        color: #ff9900;
+        font-weight: 700;
+        font-size: 22px;
+    }
+
+    .login-card input[type="text"],
+    .login-card input[type="password"] {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border: 1.5px solid #ccc;
+        transition: all 0.3s;
+        font-size: 15px;
+    }
+
+    .login-card input:focus {
+        border-color: #4CC9F0;
+        box-shadow: 0 0 6px rgba(76, 201, 240, 0.4);
+        outline: none;
+    }
+
+    .login-card button {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(90deg, #FFAA1D, #FF7B00);
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .login-card button:hover {
+        background: linear-gradient(90deg, #FFB347, #FF7F50);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 153, 0, 0.3);
+    }
+
+    .flash {
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .flash.error {
+        background-color: #ffe4e6;
+        color: #b91c1c;
+    }
+
+    .flash.success {
+        background-color: #dcfce7;
+        color: #166534;
+    }
+
+    .register-link {
+        margin-top: 15px;
+        display: inline-block;
+        font-size: 14px;
+        color: #4CC9F0;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-weight: 500;
+    }
+
+    .register-link:hover {
+        text-decoration: underline;
+        color: #0ea5e9;
+    }
+
+    @media(max-width: 400px) {
+        .login-card { width: 90%; padding: 20px; }
+        .login-card img { width: 80px; }
+    }
+</style>
+</head>
+<body>
+    <div class="login-card">
+        <img src="https://logos-world.net/wp-content/uploads/2023/08/Scratch-Emblem.png" alt="Scratch Logo">
+        <h2>Đăng nhập</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/login">
+            <input type="text" name="username" placeholder="Tên đăng nhập" required>
+            <input type="password" name="password" placeholder="Mật khẩu" required>
+            <button type="submit">Đăng nhập</button>
+        </form>
+
+        <a href="/register" class="register-link">🐱 Chưa có tài khoản? Đăng ký ngay!</a>
+    </div>
+</body>
+</html>

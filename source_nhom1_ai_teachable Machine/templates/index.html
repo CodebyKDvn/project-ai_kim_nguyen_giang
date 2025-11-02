@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Hỗ Trợ Học Lập Trình</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+
+  <style>
+    /* 🎨 Tổng thể theo phong cách Scratch (vàng - cam - trắng - xanh) */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffe082, #ffcc80, #fff3e0);
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* 🟠 Sidebar */
+    .sidebar {
+      background: #fffdf8;
+      border-right: 3px solid #ffd54f;
+      display: flex;
+      flex-direction: column;
+      padding: 15px;
+      box-sizing: border-box;
+      box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .sidebar h2 {
+      color: #ff9800;
+      text-align: center;
+      margin-bottom: 15px;
+      border: 3px solid #ffb300;
+      padding: 10px;
+      background-color: #fff8e1;
+      border-radius: 10px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-tabs a {
+      background-color: #fff3e0;
+      color: #e65100;
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      text-align: center;
+      transition: 0.3s;
+      border: 1.5px solid #ffd180;
+    }
+
+    .nav-tabs a:hover {
+      background-color: #ffe0b2;
+      transform: scale(1.03);
+    }
+
+    /* 💬 Khung chat chính */
+    .chat-container {
+      flex: 1;
+      background-color: #fffdf9;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 0 20px rgba(255, 183, 77, 0.2);
+      position: relative;
+    }
+
+    /* Tiêu đề chat */
+    .chat-header {
+      background-color: #ff9800;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Tin nhắn */
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background-image: url('https://i.imgur.com/PN7R7jX.png');
+      background-size: cover;
+      background-blend-mode: lighten;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      padding: 12px 15px;
+      border-radius: 15px;
+      max-width: 75%;
+      line-height: 1.5;
+      font-size: 15px;
+      word-wrap: break-word;
+    }
+
+    .user-message {
+      background-color: #ffb300;
+      color: white;
+      margin-left: auto;
+      border-bottom-right-radius: 0;
+      display: table;
+      font-weight: 500;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .ai-message {
+      background-color: #fff8e1;
+      border: 1.5px solid #ffe082;
+      margin-right: auto;
+      border-bottom-left-radius: 0;
+      color: #333;
+    }
+
+    /* Ô nhập */
+    .chat-input {
+      display: flex;
+      padding: 15px;
+      border-top: 3px solid #ffd54f;
+      background-color: #fffbea;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 12px 15px;
+      border: 2px solid #ffb300;
+      border-radius: 25px;
+      outline: none;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    .chat-input input:focus {
+      border-color: #ff9800;
+      box-shadow: 0 0 8px rgba(255, 160, 0, 0.4);
+    }
+
+    .chat-input button {
+      margin-left: 10px;
+      background-color: #ff9800;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .chat-input button:hover {
+      background-color: #fb8c00;
+      transform: scale(1.05);
+      box-shadow: 0 5px 10px rgba(255, 152, 0, 0.3);
+    }
+
+    /* 🧩 Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: #ffd54f;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #ffb300;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 3px solid #ffd54f;
+      }
+
+      .nav-tabs {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .nav-tabs a {
+        flex: 1 1 45%;
+        font-size: 14px;
+        padding: 8px 10px;
+      }
+
+      .chat-input {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .chat-input button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>CÁC TÍNH NĂNG KHÁC</h2>
+      <div class="nav-tabs">
+        <a href="https://www.canva.com/vi_vn/tao-anh-ai/">🎨 Tạo Hình ảnh bằng AI</a>
+        <a href="https://www.canva.com/vi_vn/thiet-ke/viet-truyen-bang-ai/">📖 Tạo Truyện bằng AI</a>
+        <a href="/guide">📚 Bài học ví dụ</a>
+        <a href="https://mindxdoc.github.io/">📂 Dự Án Mẫu</a>
+        <a href="/admin" style="background-color:#0288d1; color:white;">Dành cho giáo viên</a>
+        <a href="/logout" style="background-color:#ff7043; color:white;">Đăng xuất</a>
+        <img
+          src="https://website-dev.hn.ss.bfcplatform.vn/a_U32_Kthdi_U_Gu_Os_C_Ho_S_Gd_ZX_Ysavv_Y_Ky4vc_B0_WX_Lnm_Qg_AN_Bn2_X_747b76ba9e.jpeg"
+          alt="Logo Dự án AI"
+          style="display:block; margin:20px auto; width:280px; max-width:90%; border-radius:12px; box-shadow:0 0 12px rgba(0,0,0,0.15);">
+      </div>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-header">💡 AI HƯỚNG DẪN HỌC LẬP TRÌNH SCRATCH TÍCH HỢP TEACHABLE MACHINE</div>
+      <div class="message ai-message" style="margin-top: 2cm; margin-bottom: 3cm; margin-left:0.5cm">Chào con! Thầy rất vui khi con đã sẵn sàng để bắt đầu học lập trình sáng tạo. Hôm
+        nay chúng ta sẽ cùng nhau khám phá thế giới của <span
+          style="line-height:1.6; background: #FFAB19; color:white; font-weight:bold; padding:2px 4px; border-radius:4px;">Scratch</span>
+        và <span
+          style="line-height:1.6; background: #CF63CF; color:white; font-weight:bold; padding:2px 4px; border-radius:4px;">Teachable
+          Machine</span> nhé!<br><br>👉 <span
+          style="line-height:1.6; background: darkblue; color:white; font-weight:bold; padding:2px 4px; border-radius:4px;">English
+          Version</span><br>Hello! I'm very happy that you are ready to start creative programming. Today, we will
+        explore the world of <span
+          style="line-height:1.6; background: #FFAB19; color:white; font-weight:bold; padding:2px 4px; border-radius:4px;">Scratch</span>
+        and <span
+          style="line-height:1.6; background: #CF63CF; color:white; font-weight:bold; padding:2px 4px; border-radius:4px;">Teachable
+          Machine</span> together!<br><br>Con có câu hỏi gì hay muốn bắt đầu với một dự án nào không nào? 😊</div>
+
+      <div class="chat-input">
+        <input type="text" id="message-input" placeholder="Nhập câu hỏi của bạn..." />
+        <button onclick="sendMessage()">Gửi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('message-input');
+      const message = input.value.trim();
+      if (message === '') return;
+
+      addMessage(message, 'user');
+      input.value = '';
+
+      fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: message }),
+      })
+        .then(response => response.json())
+        .then(data => addMessage(data.response, 'ai'))
+        .catch(() => addMessage('⚠️ Xin lỗi, có lỗi xảy ra. Vui lòng thử lại.', 'ai'));
+    }
+
+    function addMessage(text, sender) {
+      const messagesDiv = document.getElementById('chat-messages');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `message ${sender}-message`;
+      msgDiv.innerHTML = text;
+      messagesDiv.appendChild(msgDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+      if (sender === 'ai' && typeof MathJax !== 'undefined') {
+        MathJax.typesetPromise([msgDiv]).catch((err) => console.error("MathJax error:", err));
+      }
+    }
+
+    document.getElementById('message-input').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+
+</html>
